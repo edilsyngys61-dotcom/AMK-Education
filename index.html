@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf5ff">
+  <meta name="description" content="Интерактивный учебник с 3D-моделями холодильника No Frost, сплит-кондиционера и контура охлаждения.">
+  <title>cold — устройство холодильника</title>
+  <script type="module" crossorigin src="./assets/index-B8sil2ss.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CTVDqO58.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="cold-header">
+    <div class="wrap cold-header__inner">
+      <a class="cold-header__brand cold-brand" href="#top" aria-label="cold, к началу страницы"><span class="cold-brand__mark" aria-hidden="true">❄</span><span class="cold-brand__name">cold</span></a>
+      <button class="cold-header__toggle" type="button" aria-expanded="false" aria-controls="cold-sections" aria-label="Разделы сайта"><span class="burger" aria-hidden="true"></span></button>
+      <nav class="cold-header__nav" id="cold-sections" aria-label="Разделы сайта">
+        <a class="cold-header__tasks" href="#assignment">Курс</a>
+        <a href="#model">3D-модель</a>
+        <a href="#air-conditioner">Кондиционер</a>
+        <a href="#cycle">Контур охлаждения</a>
+        <a href="#diagnostics">Диагностика</a>
+        <a class="cold-header__game" href="#game">Мини-игра</a>
+        <div class="nav-more">
+          <button type="button" aria-expanded="false" aria-controls="more-links">Ещё</button>
+          <div id="more-links" hidden>
+            <a href="#safety">Безопасность</a>
+            <a href="#community">Комментарии</a>
+            <a href="/sovety" id="owner-tips-link">Советы владельцу</a>
+          </div>
+        </div>
+      </nav>
+      <div id="reward-meter" class="reward-meter" aria-label="Уровень и серия"></div>
+      <a class="cold-header__account" href="/account" id="account-link"><span>Аккаунт</span><strong id="header-account-name">Войти</strong></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="wrap hero" id="model" aria-labelledby="model-title" tabindex="-1">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Интерактивный учебник · No Frost</p>
+          <h1 id="model-title">Холодильник<br> изнутри<span>.</span></h1>
+          <p class="hero-lead">Узнай на 3D-модели, как холодильник отводит тепло.</p>
+          <div class="hero-actions">
+            <a class="button primary" id="hero-learn" href="#lesson-basics">Начать обучение</a>
+            <a class="button subtle" href="#game">Играть</a>
+            <a class="button subtle" href="#diagnostic-case" data-diagnostic-model="fridge">Найти неисправность</a>
+          </div>
+          <dl class="course-numbers" aria-label="Курс в цифрах">
+            <div><dt>уроков</dt><dd>7</dd></div>
+            <div><dt>случая практики</dt><dd>33</dd></div>
+            <div><dt>минут</dt><dd>46</dd></div>
+          </dl>
+          <p id="models-load-status" class="learning-note" role="status" hidden></p>
+          <button id="models-load-retry" class="button subtle" type="button" hidden>Повторить загрузку моделей</button>
+        </div>
+        <div class="fridge" id="fridge-stage" tabindex="-1">
+          <div class="fridge-top">
+            <div><span class="indicator" aria-hidden="true"></span> <strong>Учебная модель</strong></div>
+            <button class="button subtle" id="reset-view" type="button" disabled>Сбросить вид</button>
+          </div>
+          <div id="fridge-view" class="fridge-view" aria-label="Интерактивная модель холодильника">
+            <svg class="cold-poster" viewBox="0 0 400 410" role="img" aria-label="Двухкамерный холодильник с металлическими дверцами и нижней морозилкой">
+              <defs>
+                <linearGradient id="steel"><stop stop-color="#89a2b8"/><stop offset=".04" stop-color="#c7d5df"/><stop offset=".39" stop-color="#f8fcff"/><stop offset=".82" stop-color="#c4d4e0"/><stop offset=".98" stop-color="#a6bfd1"/><stop offset="1" stop-color="#658098"/></linearGradient>
+                <linearGradient id="steelSide" x2=".8" y2="1"><stop stop-color="#354f6a"/><stop offset=".58" stop-color="#91aabf"/><stop offset="1" stop-color="#456079"/></linearGradient>
+                <radialGradient id="foot"><stop stop-color="#0d3854" stop-opacity=".46"/><stop offset="1" stop-color="#275a88" stop-opacity="0"/></radialGradient>
+              </defs>
+              <ellipse cx="205" cy="375" rx="148" ry="26" fill="url(#foot)"/>
+              <path d="M109 47L251 26 296 41V360L250 384 109 366Z" fill="#122b42"/>
+              <path d="M109 47L251 26 296 41 155 61Z" fill="#f0faff"/>
+              <path d="M250 27L295 42V357L250 381Z" fill="url(#steelSide)"/>
+              <path d="M109 47L250 27V249L109 246ZM109 252L250 256V379L109 364Z" fill="url(#steel)" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/>
+              <path d="M121 122v91m0 58v50" stroke="#30516c" stroke-width="8" stroke-linecap="round"/>
+              <path d="M119 121v91m0 58v50" stroke="#f8fcff" stroke-width="5" stroke-linecap="round"/>
+              <rect x="165" y="74" width="36" height="48" rx="5" fill="#112e48"/><text x="183" y="94" font-size="12" text-anchor="middle" fill="#9deaff">+4°</text><text x="183" y="109" font-size="10" text-anchor="middle" fill="#defaff">−18°</text>
+            </svg>
+            <p class="scene-message" id="scene-message" role="status">Загрузка 3D-модели…</p>
+            <div class="part-labels" id="part-labels" hidden></div>
+          </div>
+          <div class="quick-nodes" role="group" aria-label="Приблизить узел холодильника">
+            <button type="button" data-quick="compressor" aria-describedby="hint-compressor">Компрессор<span role="tooltip" id="hint-compressor">Сжимает пар и поддерживает движение хладагента</span></button>
+            <button type="button" data-quick="evaporator" aria-describedby="hint-evaporator">Испаритель<span role="tooltip" id="hint-evaporator">Забирает тепло у воздуха в камере</span></button>
+            <button type="button" data-quick="sensor" aria-describedby="hint-sensor">Датчик<span role="tooltip" id="hint-sensor">Измеряет температуру и передаёт данные плате</span></button>
+          </div>
+          <div class="fridge-bottom">
+            <p id="scene-hint">Перетаскивай модель для вращения. В режиме разборки выбери подпись или деталь.</p>
+            <div class="scene-controls">
+              <button class="button subtle" id="fridge-reveal" type="button" disabled>История холодильника</button>
+              <button class="button subtle" id="toggle-door" type="button" aria-pressed="false" disabled>Открыть двери</button>
+              <button class="button subtle" id="toggle-explode" type="button" aria-pressed="false" disabled>Разобрать холодильник</button>
+            </div>
+            <p class="fridge-reveal-status" id="fridge-reveal-status" role="status" hidden></p>
+          </div>
+        </div>
+      </div>
+      <div class="fridge-study">
+        <div id="fridge-part-info"></div>
+        <section class="cooling-tour" id="cooling-tour" aria-labelledby="cooling-tour-title" hidden>
+          <h2 id="cooling-tour-title" tabindex="-1">Путь хладагента</h2>
+          <ol class="cooling-tour__steps" id="cooling-tour-steps"></ol>
+          <p class="cooling-tour__description" id="cooling-tour-description" aria-live="polite"></p>
+          <div class="scene-controls">
+            <button class="button subtle" id="cooling-tour-play" type="button">Пауза</button>
+            <button class="button subtle" id="cooling-tour-part" type="button">Открыть карточку узла</button>
+            <button class="button subtle" id="cooling-tour-close" type="button">Закрыть показ</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="band" id="assignment" aria-labelledby="assignment-title" tabindex="-1">
+      <div class="wrap section-content">
+        <h2 id="assignment-title">Курс</h2>
+        <section class="course-panel" id="course-path" aria-labelledby="course-progress" tabindex="-1">
+          <div class="progress-line">
+            <h3 id="course-progress">Завершено 0 из 7 уроков</h3>
+            <span class="learning-note" id="course-storage" role="status"></span>
+          </div>
+          <progress id="course-progress-bar" max="7" value="0" aria-label="Завершённые уроки"></progress>
+          <p id="course-practice-count"></p>
+          <div class="hkm-actions">
+            <a class="button primary" id="course-continue" href="#lesson-basics">Продолжить обучение</a>
+            <a class="button subtle" href="/account">Личный кабинет</a>
+          </div>
+        </section>
+        <section id="review" class="course-panel" aria-labelledby="review-label">
+          <div class="review-bar"><h3 id="review-label">Работа над ошибками</h3><button type="button" class="button subtle" disabled>Повторить вопросы</button></div>
+          <p class="learning-note">Загружаю список вопросов…</p>
+          <div class="review-panel"></div>
+        </section>
+        <p class="reward-reminder" id="reward-reminder" hidden>Сделай что-нибудь сегодня, чтобы сохранить серию</p>
+        <p id="reward-sync" role="status" hidden></p>
+        <section id="daily-fault" class="course-panel" aria-labelledby="daily-title">
+          <div class="daily-top"><h3 id="daily-title">Неисправность дня</h3><span id="daily-clock"></span></div>
+          <div id="daily-content"></div>
+        </section>
+        <div id="course-levels" class="course-levels" aria-label="Уровни обучения"></div>
+        <form class="learning-search" id="learning-search" role="search">
+          <label for="learning-query">Найти урок, деталь, термин или симптом
+            <input id="learning-query" name="query" type="search" maxlength="100" placeholder="Например: иней, фильтр, перепад температуры">
+          </label>
+          <button class="button subtle" type="submit">Найти</button>
+          <p class="learning-note" id="learning-search-status" role="status"></p>
+          <ul class="learning-search-results" id="learning-search-results"></ul>
+        </form>
+        <nav class="assignment-tabs" aria-label="Разделы курса">
+          <a href="#lessons">Лекции</a>
+          <a href="#learning-tasks">Практика</a>
+          <a href="#diagnostics">Диагностика</a>
+        </nav>
+        <section class="assignment-panel" data-assignment-panel id="lessons" aria-labelledby="lessons-title" tabindex="-1">
+          <div class="section-intro">
+            <h2 id="lessons-title">Уроки и лекции</h2>
+            <p>Прочитай объяснение, проследи процесс на модели и проверь себя перед практикой.</p>
+          </div>
+          <div class="lesson-list">
+            <details class="hkm-card lesson" id="lesson-basics" tabindex="-1">
+              <summary><h3>Тепло, температура и безопасное начало</h3></summary>
+              <div class="lesson-body">
+                <p>Температура помогает сравнить, насколько нагреты тела. Тепло — энергия, передаваемая из-за разности температур. Самопроизвольно тепло переходит от более тёплого тела к более холодному. Холодильная машина с затратой энергии переносит тепло из камеры в более тёплую комнату.</p>
+                <p>Воздух и хладагент движутся по разным путям. Воздух отдаёт тепло поверхности испарителя, а рабочее вещество уносит его по герметичным трубкам. Система управления включает узлы по сигналам датчиков.</p>
+                <p>Все измерения на сайте виртуальные. На реальном приборе начинай с инструкции и доступного осмотра. Вскрытие контура, работы с хладагентом и внутренними электрическими цепями выполняет специалист.</p>
+                <a class="button subtle" href="#safety">Правила безопасности</a>
+                <p class="reference"><a href="https://assets.danfoss.com/documents/latest/49699/AX000086437108en-000202.pdf">Основы холодильной техники · Danfoss</a></p>
+              </div>
+            </details>
+            <details class="hkm-card lesson" id="lesson-cycle" tabindex="-1" open>
+              <summary><h3>Как холодильный контур переносит тепло</h3></summary>
+              <div class="lesson-body">
+                <p>Холодильник забирает тепло в камере и отдаёт его в комнату. Чтобы тепло перешло к хладагенту, испаритель работает при более низкой температуре, чем воздух в камере. Для отдачи тепла хладагент в конденсаторе должен быть теплее окружающего воздуха.</p>
+                <ol>
+                  <li><strong>Компрессор</strong> сжимает пар и повышает его давление и температуру.</li>
+                  <li><strong>Конденсатор</strong> отдаёт тепло окружающему воздуху. Хладагент конденсируется в жидкость.</li>
+                  <li><strong>Капилляр или расширительный клапан</strong> ограничивает поток. Давление падает, часть жидкости превращается в пар.</li>
+                  <li><strong>Испаритель</strong> забирает тепло из охлаждаемого воздуха. Оставшаяся жидкость кипит, а пар возвращается в компрессор.</li>
+                </ol>
+                <p><strong>Почему важно давление.</strong> Чем ниже давление, тем ниже температура кипения данного чистого хладагента. Поэтому в испарителе он может кипеть при температуре ниже температуры воздуха в морозилке и всё равно забирать у него тепло.</p>
+                <details class="lesson-question"><summary>Самопроверка. Какой узел отдаёт в комнату тепло из камеры?</summary><p>Конденсатор. Испаритель забирает тепло в камере, а конденсатор отдаёт его наружу.</p></details>
+                <div class="hkm-actions">
+                  <a class="button subtle" href="#cycle">Проследить контур в 3D</a>
+                  <a class="button subtle" href="#cycle-exercise">Восстановить порядок узлов</a>
+                </div>
+                <p class="reference"><a href="https://assets.danfoss.com/documents/latest/49699/AX000086437108en-000202.pdf">Теория холодильного цикла · Danfoss, PDF</a></p>
+              </div>
+            </details>
+            <details class="hkm-card lesson" id="lesson-no-frost" tabindex="-1">
+              <summary><h3>No Frost. Воздух, иней и оттайка</h3></summary>
+              <div class="lesson-body">
+                <p>В учебном холодильнике вентилятор гонит воздух через испаритель. Охлаждённый воздух идёт по каналам в камеры, а затем возвращается к испарителю. Если коробка закрывает вентиляционное отверстие, морозилка может оставаться холодной при тёплых полках холодильной камеры.</p>
+                <p>Когда влажный воздух проходит через холодный испаритель, на его рёбрах может образоваться иней. Во время оттайки нагреватель растапливает его, а вода уходит через дренаж. Если за панелью накапливается лёд, воздух хуже проходит через рёбра. Следы инея по краю двери подсказывают другую проверку: плотно ли закрывается дверь в этом месте.</p>
+                <details class="lesson-question"><summary>Самопроверка. Холодная морозилка и тёплая холодильная камера. Что проверить сначала?</summary><p>В этой ситуации сначала проверь, свободны ли вентиляционные отверстия. По одному признаку конкретную неисправность ещё определить нельзя.</p></details>
+                <div class="hkm-actions">
+                  <a class="button subtle" href="#parts">Найти вентилятор и нагреватель</a>
+                  <a class="button subtle" href="#diagnostic-case" data-diagnostic-model="fridge">Решить задачу о холодильнике</a>
+                </div>
+                <p class="reference"><a href="https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Tips_and_Tricks/How_to_Check_the_Air_Vents_for_Blockage_-_Ensuring_Proper_Air_Flow">Воздушные каналы холодильника · Whirlpool</a></p>
+              </div>
+            </details>
+            <details class="hkm-card lesson" id="lesson-split" tabindex="-1">
+              <summary><h3>Сплит-кондиционер. Воздух и хладагент</h3></summary>
+              <div class="lesson-body">
+                <p>В режиме охлаждения внутренний блок втягивает воздух из комнаты, пропускает его через фильтр и испаритель и возвращает обратно. Наружный вентилятор прогоняет уличный воздух через конденсатор. В обычной сплит-системе два воздушных потока разделены, а тепло между блоками переносит хладагент в трубках.</p>
+                <p>Влага из комнатного воздуха может оседать на холодном испарителе. Капли стекают в поддон и выходят по дренажу. Если вода капает из внутреннего блока, полезно сравнить состояние поддона, отвод воды и наличие льда. У одной протечки может быть несколько возможных причин.</p>
+                <details class="lesson-question"><summary>Самопроверка. Из какого блока тепло выходит на улицу?</summary><p>Из наружного блока. Его конденсатор передаёт тепло уличному воздуху, а вентилятор поддерживает поток.</p></details>
+                <div class="hkm-actions">
+                  <a class="button subtle" href="#air-conditioner">Сравнить блоки в 3D</a>
+                  <a class="button subtle" href="#diagnostic-case" data-diagnostic-model="split">Решить задачу о кондиционере</a>
+                </div>
+                <p class="reference"><a href="https://www.daikin.com/products/ac/services/troubleshooting">Работа и неполадки сплит-систем · Daikin</a></p>
+              </div>
+            </details>
+            <details class="hkm-card lesson" id="lesson-measurements" tabindex="-1">
+              <summary><h3>Измерения. Как читать температуру и поток</h3></summary>
+              <div class="lesson-body">
+                <p>В учебном стенде воздух входит во внутренний блок при 28 °C и выходит при 20 °C. Перепад равен 28 − 20 = 8 °C. Если перепад остаётся таким же, а поток ослабевает, за минуту блок охлаждает меньше воздуха. В этом примере сравниваем только снижение температуры, без учёта осушения.</p>
+                <p>Сравнивай показания при одинаковых условиях. Запиши выбранный режим, момент измерения, температуру в двух точках и состояние воздушного потока. Эти данные помогают выбрать следующую проверку. Типичные значения для реальной установки зависят от модели и условий, в том числе от влажности.</p>
+                <details class="lesson-question"><summary>Самопроверка. Можно ли по малому перепаду подтвердить утечку?</summary><p>Нужны дополнительные проверки. Малый перепад показывает, что воздух охладился слабо. Чтобы выяснить причину, учитывают поток, условия работы и результаты отдельных проверок.</p></details>
+                <div class="hkm-actions"><a class="button subtle" href="#practice">Потренироваться с показаниями</a></div>
+                <p class="reference"><a href="https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/measure_guide_air_cond_diagnostics.pdf#page=42">Оценка температурного перепада · Министерство энергетики США, PDF</a></p>
+              </div>
+            </details>
+            <details class="hkm-card lesson" id="lesson-diagnosis" tabindex="-1">
+              <summary><h3>Диагностика. Как обосновать вывод</h3></summary>
+              <div class="lesson-body">
+                <p>Начни с наблюдения. «Охлаждает слабо» описывает симптом. Могут различаться режим работы, воздушный поток или подача хладагента. Выбирай проверку, которая поможет отделить одну версию от другой.</p>
+                <p>Пример из симуляции. Давление испарения упало. При ограничении потока учебный отчёт может показать лишнее падение давления на конкретном участке. При утечке решающим будет результат проверки герметичности. Если таких данных пока нет, запиши, что именно осталось проверить.</p>
+                <p>В тренировке все измерения виртуальные. На реальном оборудовании начинай с доступных по инструкции наблюдений. Работы с герметичным контуром и внутренними электрическими цепями выполняет специалист.</p>
+                <details class="lesson-question"><summary>Самопроверка. Что важнее для вывода об утечке — иней или результат проверки герметичности?</summary><p>Результат проверки герметичности. По месту и количеству инея можно выбрать направление поиска, но похожая картина бывает и при других неисправностях.</p></details>
+                <div class="hkm-actions">
+                  <a class="button subtle" href="#diagnostic-case" data-diagnostic-model="cycle">Разобрать случай на контуре</a>
+                  <a class="button subtle" href="#safety">Повторить безопасность</a>
+                </div>
+                <p class="reference"><a href="https://www.danfoss.com/en-us/industries/food-and-beverage/dcs/cold-rooms/system-design-component-selection/application-vertical-market-sizing/troubleshooting-fault-diagnosis/">Как различать неисправности контура · Danfoss</a></p>
+              </div>
+            </details>
+            <details class="hkm-card lesson" id="lesson-automation" tabindex="-1">
+              <summary><h3>Автоматика. От датчика до команды</h3></summary>
+              <div class="lesson-body"><p>Датчик преобразует температуру в сигнал. Плата сравнивает его с заданием и учитывает дверь, оттайку и задержки. Компрессор перемещает хладагент, вентилятор — воздух, нагреватель удаляет иней.</p><p>Подвигай температуру сначала ниже +4 °C, затем выше +6 °C и верни на +5 °C. Сравни состояния. Включи оттайку и задержку по очереди. Нажимай узлы в цепочке, чтобы выбрать их для просмотра на 3D-холодильнике.</p><div id="automation-demo"></div></div>
+            </details>
+          </div>
+          <section id="course-glossary" aria-labelledby="course-glossary-title" tabindex="-1">
+            <h3 id="course-glossary-title">Словарь простыми словами</h3>
+            <div class="learning-glossary" id="course-glossary-list"></div>
+          </section>
+        </section>
+        <section class="assignment-panel" data-assignment-panel id="learning-tasks" aria-labelledby="learning-tasks-title" tabindex="-1">
+          <div class="learning-tasks">
+            <div class="section-intro">
+              <h2 id="learning-tasks-title">Задания и практика</h2>
+              <p>Выбери задание ниже. Прочитай условие, заполни ответы и нажми «Проверить». Красные поля можно исправить и проверить ещё раз.</p>
+            </div>
+            <h3 id="learning-diagnostics-title">Найти неисправность</h3>
+            <ul class="learning-cards learning-cards--models" aria-labelledby="learning-diagnostics-title">
+              <li><a href="#diagnostic-case" data-diagnostic-model="fridge"><strong>Холодильник No Frost</strong><span>Охлаждение камер, уплотнитель, оттайка и запуск.</span></a></li>
+              <li><a href="#diagnostic-case" data-diagnostic-model="split"><strong>Сплит-кондиционер</strong><span>Поток воздуха, дренаж, внутренний и наружный блоки.</span></a></li>
+              <li><a href="#diagnostic-case" data-diagnostic-model="cycle"><strong>Контур охлаждения</strong><span>Давление, теплообмен и подача хладагента.</span></a></li>
+            </ul>
+            <h3 id="learning-exercises-title">Упражнения и тест</h3>
+            <ul class="learning-cards" aria-labelledby="learning-exercises-title">
+              <li><a data-learning-choice href="#cycle-exercise"><strong>Собери цикл по памяти</strong><span>Расставь 4 узла и объясни, зачем снижают давление.</span></a></li>
+              <li><a data-learning-choice href="#compare-exercise"><strong>Сравни две системы</strong><span>Определи 4 места, где приборы забирают и отдают тепло.</span></a></li>
+              <li><a data-learning-choice href="#practice"><strong>Практикум по измерениям</strong><span>Пройди 3 шага с температурой, потоком и выводами.</span></a></li>
+              <li><a data-learning-choice href="#workshop"><strong>Учебная мастерская</strong><span>Найди узлы на трёх моделях, рассчитай перепад и выбери следующую проверку.</span></a></li>
+              <li><a data-learning-choice href="#assembly-practice"><strong>Сборка трёх систем</strong><span>Установи узлы холодильника, кондиционера и контура. Соедини путь хладагента.</span></a></li>
+              <li><a data-learning-choice href="#process-lab"><strong>Опыт во времени</strong><span>Температура, команды и воздушный поток на графиках.</span></a></li>
+              <li><a data-learning-choice href="#quiz"><strong>Итоговый тест</strong><span>12 случайных вопросов: теория, схемы и измерения.</span></a></li>
+            </ul>
+          </div>
+      <section class="hkm-card hkm-exercise" data-learning-exercise id="workshop" tabindex="-1"><h3>Учебная мастерская</h3><p>Выполни поиск на каждой из трёх моделей. Затем реши задачу; кнопка «Другой набор показаний» меняет числа.</p></section>
+      <section class="hkm-card hkm-exercise" data-learning-exercise id="assembly-practice" tabindex="-1"><h3>Сборка трёх систем</h3><p>Установи узлы и восстанови логическую последовательность соединений. Это учебная схема: реальные трубопроводы и электрические цепи здесь не монтируются. Работает мышью, касанием и с клавиатуры.</p></section>
+      <form class="hkm-card hkm-exercise" data-learning-exercise id="cycle-exercise" tabindex="-1">
+        <h3>Собери цикл по памяти</h3>
+        <p>Восстанови порядок узлов, начиная с компрессора, и ответь, зачем перед испарителем снижают давление.</p>
+        <div class="hkm-fields" id="cycle-order"></div>
+        <label class="hkm-field">Зачем перед испарителем снижают давление?
+          <select name="reason" required>
+            <option value="">Выбери объяснение</option>
+            <option value="heat">Чтобы нагреть воздух в камере</option>
+            <option value="boil">Чтобы хладагент кипел при более низкой температуре и забирал тепло у воздуха</option>
+            <option value="liquid">Чтобы весь хладагент оставался жидким в испарителе</option>
+          </select>
+        </label>
+        <button type="submit" class="button primary">Проверить цикл</button>
+        <p class="hkm-feedback" id="cycle-feedback" role="status"></p>
+      </form>
+        <form class="hkm-card hkm-exercise" data-learning-exercise id="compare-exercise" tabindex="-1">
+          <h3>Найди испаритель и конденсатор</h3>
+          <div class="hkm-fields" id="compare-fields"></div>
+          <button type="submit" class="button primary">Проверить расположение</button>
+          <p class="hkm-feedback" id="compare-feedback" role="status"></p>
+        </form>
+          <section class="assignment-exercise" data-learning-exercise id="practice" aria-labelledby="practice-title" tabindex="-1">
+            <div class="section-intro">
+              <h2 id="practice-title">Практикум по измерениям</h2>
+              <p>На учебном примере сравни температуру воздуха до и после внутреннего блока кондиционера. Затем учти силу потока и выбери, какой вывод позволяют сделать показания.</p>
+            </div>
+            <form class="hkm-card" id="practice-form" autocomplete="off">
+              <section data-practice-step data-answer="ten" aria-labelledby="practice-temperature">
+                <h3 id="practice-temperature" tabindex="-1">1 из 3. Рассчитай перепад температур</h3>
+                <dl class="hkm-readings">
+                  <div><dt>Воздух на входе</dt><dd>27 °C</dd></div>
+                  <div><dt>Воздух на выходе</dt><dd>17 °C</dd></div>
+                </dl>
+                <fieldset class="hkm-choices">
+                  <legend>На сколько градусов воздух охладился, проходя через внутренний блок?</legend>
+                  <label class="quiz-option"><input type="radio" name="temperature" value="seventeen" data-feedback="17 °C — температура воздуха на выходе. Чтобы найти перепад, вычти её из температуры на входе." required> На 17 °C</label>
+                  <label class="quiz-option"><input type="radio" name="temperature" value="ten" data-feedback="Верно. Перепад равен 27 − 17 = 10 °C."> На 10 °C</label>
+                  <label class="quiz-option"><input type="radio" name="temperature" value="forty-four" data-feedback="44 — сумма двух показаний. Перепад показывает, на сколько градусов они различаются."> На 44 °C</label>
+                </fieldset>
+              </section>
+              <section data-practice-step data-answer="airflow" aria-labelledby="practice-airflow" hidden>
+                <h3 id="practice-airflow" tabindex="-1">2 из 3. Учти силу потока</h3>
+                <p>В обоих случаях воздух остывает с 27 до 17 °C. Настройки и прочие условия одинаковы.</p>
+                <dl class="hkm-readings">
+                  <div><dt>Случай А</dt><dd>Обычный поток воздуха</dd></div>
+                  <div><dt>Случай Б</dt><dd>Заметно слабый поток воздуха</dd></div>
+                </dl>
+                <fieldset class="hkm-choices" disabled>
+                  <legend>Что стоит проверить в случае Б в первую очередь?</legend>
+                  <label class="quiz-option"><input type="radio" name="airflow" value="normal" data-feedback="При одинаковом перепаде и меньшем потоке через блок за то же время проходит меньше воздуха. Важно выяснить причину слабого потока." required> Считать, что всё работает нормально, потому что перепад одинаковый</label>
+                  <label class="quiz-option"><input type="radio" name="airflow" value="refrigerant" data-feedback="По этим показаниям количество хладагента неизвестно. Начни с наблюдаемого признака — слабого потока воздуха."> Сразу искать утечку хладагента</label>
+                  <label class="quiz-option"><input type="radio" name="airflow" value="airflow" data-feedback="Верно. При таком же перепаде и слабом потоке за то же время охлаждается меньше воздуха. Начни с проверок воздушного потока, доступных по инструкции."> Проверить, свободны ли решётки и в каком состоянии доступный по инструкции фильтр</label>
+                </fieldset>
+              </section>
+              <section data-practice-step data-answer="insufficient" aria-labelledby="practice-conclusion" hidden>
+                <h3 id="practice-conclusion" tabindex="-1">3 из 3. Отдели наблюдение от диагноза</h3>
+                <p>В новой симуляции при той же температуре на входе и обычном потоке воздуха комната охлаждается медленно.</p>
+                <dl class="hkm-readings">
+                  <div><dt>Воздух на входе</dt><dd>27 °C</dd></div>
+                  <div><dt>Воздух на выходе</dt><dd>24 °C</dd></div>
+                </dl>
+                <fieldset class="hkm-choices" disabled>
+                  <legend>Какой вывод подтверждают эти данные?</legend>
+                  <label class="quiz-option"><input type="radio" name="conclusion" value="insufficient" data-feedback="Верно. Перепад равен 3 °C. Чтобы найти причину слабого охлаждения, нужно учесть условия работы, свериться с данными конкретной модели и провести дополнительные проверки." required> Перепад 3 °C. Причину слабого охлаждения по этим данным определить нельзя</label>
+                  <label class="quiz-option"><input type="radio" name="conclusion" value="compressor" data-feedback="Малый перепад может возникать по разным причинам. По двум температурам нельзя определить состояние компрессора."> Компрессор точно неисправен</label>
+                  <label class="quiz-option"><input type="radio" name="conclusion" value="leak" data-feedback="Перепад описывает охлаждение воздуха. Чтобы подтвердить утечку, нужны отдельные проверки контура."> Хладагент точно утекает</label>
+                </fieldset>
+              </section>
+              <p class="hkm-feedback" id="practice-feedback" role="status"></p>
+              <button class="button primary" id="practice-check" type="submit">Проверить ответ</button>
+              <button class="button primary" id="practice-next" type="button" hidden>Следующий шаг</button>
+            </form>
+            <section class="hkm-card hkm-exercise" id="practice-complete" aria-labelledby="practice-complete-title" hidden>
+              <h3 id="practice-complete-title" tabindex="-1">Практикум пройден</h3>
+              <p>Ты рассчитал перепад температур, учёл силу потока и определил, когда данных для диагноза недостаточно.</p>
+              <div class="hkm-actions">
+                <a class="button primary" href="#quiz">Перейти к тесту</a>
+                <button class="button subtle" id="practice-retry" type="button">Пройти практикум ещё раз</button>
+              </div>
+            </section>
+            <p class="section-note reference">Показания придуманы для симуляции. Ожидаемый перепад у реального кондиционера зависит от условий работы и модели. <a href="https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/measure_guide_air_cond_diagnostics.pdf#page=42">Оценка перепада и воздушного потока · Министерство энергетики США, PDF</a></p>
+          </section>
+          <section class="assignment-exercise" data-learning-exercise id="process-lab" aria-label="Опыт во времени" tabindex="-1"></section>
+          <section class="assignment-exercise" data-learning-exercise id="quiz" aria-labelledby="quiz-title" tabindex="-1">
+            <div class="quiz-content">
+              <div class="section-intro">
+                <h2 id="quiz-title">Проверь себя</h2>
+                <p>Двенадцать вопросов из банка 24: по четыре о теории, схемах и измерениях. По одному баллу за правильный ответ. При повторе подборка и порядок ответов меняются. Можно завершить тест с пропусками. Ответы остаются на странице до её обновления.</p>
+              </div>
+              <form id="quiz-form">
+                <div id="quiz-questions" class="quiz-questions"></div>
+                <button class="button primary" type="submit">Завершить тест</button>
+              </form>
+              <section id="quiz-results" aria-labelledby="quiz-results-title" hidden>
+                <h3 id="quiz-results-title" tabindex="-1">Результаты теста</h3>
+                <p class="score" id="quiz-score" aria-live="polite"></p>
+                <div class="table-wrap" role="region" aria-label="Таблица результатов" tabindex="0">
+                  <table class="results-table">
+                    <thead><tr><th scope="col">Вопрос</th><th scope="col">Ваш ответ</th><th scope="col">Правильный ответ</th><th scope="col">Баллы / статус</th><th scope="col">Пояснение</th></tr></thead>
+                    <tbody id="quiz-breakdown"></tbody>
+                  </table>
+                </div>
+                <button class="button primary" id="quiz-retry" type="button">Пройти ещё раз</button>
+              </section>
+            </div>
+          </section>
+        </section>
+        <section class="assignment-panel" data-assignment-panel id="diagnostics" aria-labelledby="diagnostics-title" tabindex="-1">
+          <div class="diagnostic-content">
+            <div class="section-intro">
+              <h2 id="diagnostics-title">Стенд диагностики</h2>
+              <p>Выбери учебный случай, найди нужный прибор и сними показания. Сопоставь записи в журнале, чтобы установить причину.</p>
+            </div>
+            <section class="diagnostic-case" id="diagnostic-case" aria-labelledby="diagnostic-heading" tabindex="-1">
+              <div class="diagnostic-case__toolbar">
+                <label for="diagnostic-model">Модель
+                  <select id="diagnostic-model">
+                    <option value="all">Все модели</option>
+                    <option value="fridge">Холодильник No Frost</option>
+                    <option value="split">Сплит-кондиционер</option>
+                    <option value="cycle">Контур охлаждения</option>
+                  </select>
+                </label>
+                <label for="diagnostic-level">Признаки
+                  <select id="diagnostic-level">
+                    <option value="all">Все признаки</option>
+                    <option value="subtle">Слабые и постепенные</option>
+                    <option value="obvious">Явные и серьёзные</option>
+                  </select>
+                </label>
+                <label class="diagnostic-case__scenario" for="diagnostic-scenario">Учебный случай
+                  <select id="diagnostic-scenario"></select>
+                </label>
+              </div>
+              <p class="diagnostic-case__progress" id="diagnostic-progress" role="status"></p>
+              <div class="diagnostic-case__actions">
+                <button class="button subtle" id="diagnostic-random" type="button">Случайная задача</button>
+              </div>
+              <div id="diagnostic-visual"></div>
+              <div class="hkm-actions"><button class="button subtle" id="diagnostic-hint" type="button">Подсказка по следующей проверке</button></div>
+              <p id="diagnostic-hint-text" class="learning-note" role="status"></p>
+              <ol class="diagnostic-stages" aria-label="Этапы диагностики">
+                <li data-diagnostic-stage="measure">Проверки и измерения</li>
+                <li data-diagnostic-stage="conclude">Причина и доказательства</li>
+                <li data-diagnostic-stage="result">Разбор результата</li>
+              </ol>
+              <h3 id="diagnostic-heading" tabindex="-1"></h3>
+              <p class="diagnostic-case__context"><span id="diagnostic-context"></span> · <a id="diagnostic-inspect" href="#model">Осмотреть модель</a></p>
+              <p id="diagnostic-symptom"></p>
+              <p class="diagnostic-case__context" id="diagnostic-check-count" role="status"></p>
+              <div id="diagnostic-checks" class="diagnostic-bench">
+                <div class="diagnostic-bench__controls">
+                  <h4 id="diagnostic-check-heading">Выбери прибор и проверку</h4>
+                  <div class="diagnostic-instruments" id="diagnostic-instruments" role="group" aria-label="Приборы стенда"></div>
+                  <label class="hkm-field" for="diagnostic-check-options">Что проверить
+                    <select id="diagnostic-check-options"></select>
+                  </label>
+                  <button class="button primary" id="diagnostic-read" type="button">Снять показание</button>
+                </div>
+                <section class="diagnostic-bench__screen" aria-labelledby="diagnostic-screen-title">
+                  <h4 id="diagnostic-screen-title">Показания стенда</h4>
+                  <p class="diagnostic-bench__instrument" id="diagnostic-screen-instrument"></p>
+                  <div aria-live="polite" aria-atomic="true">
+                    <dl id="diagnostic-screen-values" hidden></dl>
+                    <p id="diagnostic-screen-reading">Выбери проверку и сними показание.</p>
+                  </div>
+                </section>
+              </div>
+              <section class="diagnostic-case__journal" id="diagnostic-evidence" aria-labelledby="diagnostic-evidence-heading" hidden>
+                <h4 id="diagnostic-evidence-heading">Журнал проверок</h4>
+                <ol id="diagnostic-observations" aria-live="polite" aria-relevant="additions"></ol>
+              </section>
+              <p id="diagnostic-next" class="diagnostic-case__context" role="status"></p>
+              <button class="button primary" id="diagnostic-conclude" type="button" disabled>Составить заключение</button>
+              <form class="diagnostic-case__answer" id="diagnostic-answer" autocomplete="off" hidden>
+                <fieldset>
+                  <legend>Какой вывод подтверждают показания?</legend>
+                  <div id="diagnostic-cause-options"></div>
+                </fieldset>
+                <fieldset>
+                  <legend>Какие показания подтверждают твой вывод?</legend>
+                  <p class="diagnostic-case__context">Отметь все решающие показания из журнала. Можно выбрать несколько.</p>
+                  <div id="diagnostic-proof-options"></div>
+                  <p id="diagnostic-answer-note" class="diagnostic-case__context" role="status"></p>
+                </fieldset>
+                <div class="diagnostic-case__actions">
+                  <button class="button primary" type="submit">Проверить вывод</button>
+                  <button class="button subtle" id="diagnostic-back-checks" type="button">Вернуться к проверкам</button>
+                </div>
+              </form>
+              <div class="diagnostic-case__result" id="diagnostic-result" hidden>
+                <h4 id="diagnostic-result-heading" tabindex="-1"></h4>
+                <p id="diagnostic-answer-summary"></p>
+                <p id="diagnostic-explanation"></p>
+                <p id="diagnostic-review-note"></p>
+                <div class="learning-table-wrap" id="diagnostic-review-table"></div>
+                <h5>Решающие показания</h5>
+                <ul id="diagnostic-key-observations"></ul>
+                <p><a id="diagnostic-lesson" href="#lesson-diagnosis">Повторить урок по теме</a></p>
+                <div class="diagnostic-case__actions">
+                  <button class="button primary" id="diagnostic-revise" type="button" hidden>Уточнить ответ</button>
+                  <button class="button subtle" id="diagnostic-part" type="button"></button>
+                  <a class="button subtle" id="diagnostic-locate" href="#model">Найти узел на общей модели</a>
+                  <button class="button subtle" id="diagnostic-retry" type="button">Решить ещё раз</button>
+                  <button class="button primary" id="diagnostic-forward" type="button">Следующий случай</button>
+                </div>
+              </div>
+              <p class="section-note reference">Показания и отчёты относятся к виртуальному стенду. Значения зависят от выбранного учебного случая.</p>
+            </section>
+            <h3 class="diagnostic-hints-title">Как начать проверку холодильника</h3>
+            <div class="symptoms">
+              <details>
+                <summary>В холодильной камере тепло</summary>
+                <p>Проверь настройку температуры, плотность закрытия двери и свободны ли вентиляционные отверстия внутри. Если морозильная камера холодная, а холодильная тёплая, возможна проблема с циркуляцией воздуха.</p>
+              </details>
+              <details id="diagnostic-door" tabindex="-1">
+                <summary>Появился иней возле двери</summary>
+                <p>Убедись, что продукты и ящики не мешают двери закрыться. Осмотри уплотнитель по всему периметру на загрязнения, разрывы и деформации.</p>
+              </details>
+              <details>
+                <summary>Холодильник долго работает</summary>
+                <p>После загрузки тёплых продуктов или частого открывания двери холодильнику нужно больше времени. Проверь зазоры вокруг корпуса по инструкции. Если температура остаётся выше заданной, запиши показания и симптомы для мастера.</p>
+              </details>
+            </div>
+            <p class="section-note reference"><a href="https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling">Проверки при слабом охлаждении · Whirlpool</a></p>
+            <p class="section-note reference"><a href="https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/measure_guide_air_cond_diagnostics.pdf">Диагностика кондиционеров · Министерство энергетики США, PDF</a></p>
+            <p class="section-note reference"><a href="https://www.danfoss.com/en-us/industries/food-and-beverage/dcs/cold-rooms/system-design-component-selection/application-vertical-market-sizing/troubleshooting-fault-diagnosis/">Диагностика холодильного контура · Danfoss</a></p>
+            <a class="button subtle" href="#practice">Перейти к работе с показаниями</a>
+          </div>
+        </section>
+        <div class="course-reference">
+          <details class="course-passport"><summary>О курсе и проверке материалов</summary><p>Для начинающих: сначала научись различать узлы, затем сравни показания и обоснуй диагноз. Нужны базовые навыки чтения схем, вычитания и понимание единиц °C. Семь уроков занимают около 45–60 минут; практика проходит в своём темпе.</p><p>Учебные модели упрощены: холодильник No Frost, сплит-система в режиме охлаждения и парокомпрессионный контур. Результат — понимание процессов и выбор проверок, а не допуск к ремонту.</p><p>Материалы и логика симуляций обновлены 14 декабря 2026 года. Независимая проверка преподавателем пока не проведена.</p><details><summary>Что проверить преподавателю перед использованием на занятии</summary><ul><li>Соответствие расположения узлов выбранному реальному прибору.</li><li>Путь хладагента, направление воздуха и условность численных примеров.</li><li>Обоснованность выводов во всех диагностических случаях.</li><li>Разделение доступных наблюдений и работ специалиста.</li></ul></details><p><a href="https://assets.danfoss.com/documents/latest/103649/AI000086422268en-000101.pdf">Пример функций холодильного контроллера · Danfoss EKC 202</a>. Алгоритм демонстрации упрощён; настройки реального прибора берут из его инструкции.</p></details>
+          <details class="teaching-references"><summary>Источники, техническая сверка и ограничения</summary><p>Основные объяснения и учебные блокировки сопоставлены с документацией 14 декабря 2026 года. Это техническая сверка материалов, а не независимое заключение преподавателя.</p><ul><li><a href="https://www.trane.com/commercial/north-america/us/en/about-us/newsroom/glossary/refrigeration-cycle.html">Trane: четыре основных узла холодильного цикла</a> — перенос тепла и последовательность компонентов.</li><li><a href="https://assets.danfoss.com/documents/latest/564581/BC200786421426en-000601.pdf#page=8">Danfoss ERC 113C/D, страницы 8–11 и 23</a> — связь датчика, компрессора, двери, вентилятора, оттайки и задержек. В документе предусмотрены разные алгоритмы вентилятора: выбранный на сайте вариант не универсален.</li><li><a href="https://reftools.danfoss.com/tools/cooling/troubleshooter/system-areas/low-pressure/system/suction-pressure-too-low/">Danfoss Ref Tools: разбор низкого давления всасывания</a> — пример того, почему одно показание не заменяет поиск причины.</li></ul><p>Контур и позиции узлов упрощены. Числа в диагностике и опыте относятся к учебным условиям. Для конкретного прибора нужны его схема, инструкция, тип хладагента и данные изготовителя. Проверка преподавателем и испытание этой версии на физическом телефоне пока не проведены.</p></details>
+          <details><summary>Программа курса</summary><p>Семь уроков: от основ переноса тепла до диагностики и автоматики. Прочитай тему, рассмотри схему и ответь на три вопроса.</p><ol class="course-route" id="course-route"></ol></details>
+        </div>
+        <section id="skills-progress" class="skills-progress" aria-label="Учебные умения"></section>
+        <section id="classroom" class="classroom" aria-label="Режим занятия"></section>
+      </div>
+    </section>
+    <section class="band" id="parts" aria-labelledby="parts-title" tabindex="-1">
+      <div class="wrap section-content">
+        <div class="section-intro">
+          <h2 id="parts-title">Узлы холодильника</h2>
+          <p>Выбери карточку, чтобы рассмотреть узел со всех сторон и узнать его роль.</p>
+          <p><a href="#compare">Сравнить с кондиционером</a></p>
+        </div>
+        <div class="part-grid" id="part-cards"></div>
+      </div>
+    </section>
+
+    <section class="band equipment" id="air-conditioner" aria-labelledby="air-conditioner-title" tabindex="-1" data-equipment="split">
+      <div class="wrap section-content">
+        <div class="section-intro">
+          <h2 id="air-conditioner-title">Сплит-кондиционер в 3D</h2>
+          <p>Внутренний блок забирает тепло из комнаты, а наружный отдаёт его на улице. Открой корпуса или запусти разборку: крышки плавно откроются, корпуса отойдут назад, а семь узлов по очереди выйдут вперёд.</p>
+        </div>
+        <div class="equipment-layout">
+          <div class="equipment-stage">
+            <div class="equipment-toolbar">
+              <button class="button primary" type="button" data-equipment-action aria-pressed="false" disabled>Открыть корпуса</button>
+              <button class="button subtle" type="button" data-equipment-explode aria-pressed="false" disabled>Разобрать кондиционер</button>
+              <button class="button subtle" type="button" data-equipment-reset disabled>Сбросить вид</button>
+            </div>
+            <div class="equipment-canvas" data-equipment-canvas aria-label="3D-модель внутреннего и наружного блоков кондиционера">
+              <p class="scene-message" data-equipment-message role="status">Загрузка 3D-модели…</p>
+              <div class="part-labels" data-equipment-labels hidden></div>
+            </div>
+            <p class="equipment-motion-status" data-equipment-status role="status">Корпуса закрыты.</p>
+            <p class="equipment-hint">Перетаскивай модель для вращения. «Собрать кондиционер» возвращает детали на места, «Закрыть корпуса» завершает сборку. Нажми на узел или подпись, чтобы прочитать пояснение.</p>
+          </div>
+          <div class="equipment-sidebar">
+            <div data-equipment-info></div>
+            <div class="equipment-parts" data-equipment-parts aria-label="Компоненты кондиционера"></div>
+          </div>
+        </div>
+        <div class="hkm-actions">
+          <a class="button subtle" href="#compare">Сравнить с холодильником</a>
+          <a class="button subtle" href="#diagnostic-case" data-diagnostic-model="split">Найти неисправность</a>
+        </div>
+        <p class="section-note reference">Учебная модель настенной сплит-системы в режиме охлаждения. Разборка и открывание панелей показаны условно, чтобы рассмотреть узлы. Компоновка зависит от модели. <a href="https://www.energy.gov/sites/prod/files/2016/11/f34/HomeCooling101.pdf">Устройство кондиционера · Министерство энергетики США, PDF</a></p>
+      </div>
+    </section>
+
+    <section class="wrap section-content equipment" id="cycle" aria-labelledby="cycle-title" tabindex="-1" data-equipment="cycle">
+      <div class="section-intro">
+        <h2 id="cycle-title">Контур охлаждения в 3D</h2>
+        <p>Хладагент переносит тепло из охлаждаемого пространства наружу. За один оборот в замкнутом контуре он проходит четыре этапа.</p>
+      </div>
+      <div class="equipment-layout">
+        <div class="equipment-stage">
+          <div class="equipment-toolbar">
+            <button class="button primary" type="button" data-equipment-action aria-pressed="false" disabled>Запустить поток</button>
+            <button class="button subtle" type="button" data-equipment-detail aria-pressed="false" disabled>Показать учебные разрезы</button>
+            <button class="button subtle" type="button" data-equipment-motion aria-pressed="false" disabled>Пауза механизмов</button>
+            <button class="button subtle" type="button" data-equipment-focus aria-pressed="false" disabled>Приблизить выбранный узел</button>
+            <button class="button subtle" type="button" data-equipment-reset disabled>Сбросить вид</button>
+          </div>
+          <div class="equipment-canvas" data-equipment-canvas aria-label="3D-схема парокомпрессионного контура">
+            <p class="scene-message" data-equipment-message role="status">Загрузка 3D-схемы…</p>
+            <div class="part-labels" data-equipment-labels hidden></div>
+          </div>
+          <p class="equipment-hint equipment-legend"><span><i></i> Высокое давление</span><span><i></i> Низкое давление</span></p>
+          <div class="cycle-phase-legend" aria-label="Состояния хладагента">
+            <span data-phase="hot">Горячий пар</span><span data-phase="liquid">Жидкость высокого давления</span><span data-phase="mix">Смесь жидкости и пара</span><span data-phase="vapor">Пар низкого давления</span>
+          </div>
+          <p class="equipment-hint">Включи учебные разрезы, выбери этап ниже и приблизь узел. Поршневая схема компрессора и отверстие клапана показаны условно; реальная конструкция может отличаться. Стрелки у теплообменников показывают передачу тепла.</p>
+          <section class="hkm-card" id="cycle-lab" aria-labelledby="cycle-lab-title" tabindex="-1">
+            <h3 id="cycle-lab-title">Цикл по шагам</h3>
+            <div id="cycle-lab-state" aria-live="polite">
+              <p class="hkm-step" id="cycle-step"></p>
+              <dl class="part-info__facts">
+                <div><dt>На входе</dt><dd id="cycle-in"></dd></div>
+                <div><dt>На выходе</dt><dd id="cycle-out"></dd></div>
+                <div><dt>Тепло и работа</dt><dd id="cycle-heat"></dd></div>
+                <div><dt>Что происходит внутри</dt><dd id="cycle-mechanism"></dd></div>
+                <div><dt>Давление и состояние</dt><dd id="cycle-state"></dd></div>
+                <div><dt>На что смотреть в анимации</dt><dd id="cycle-watch"></dd></div>
+                <div><dt>Если процесс нарушен</dt><dd id="cycle-failure"></dd></div>
+              </dl>
+            </div>
+            <div class="hkm-actions">
+              <button type="button" class="button subtle" id="cycle-prev">Назад</button>
+              <button type="button" class="button primary" id="cycle-next">Далее</button>
+            </div>
+          </section>
+        </div>
+        <div class="equipment-sidebar">
+          <div data-equipment-info></div>
+          <div class="equipment-parts" data-equipment-parts aria-label="Компоненты контура охлаждения"></div>
+        </div>
+      </div>
+      <div class="hkm-actions">
+        <a class="button subtle" id="cooling-tour-start" href="#fridge-stage">Показать путь хладагента в холодильнике</a>
+        <a class="button subtle" href="#diagnostic-case" data-diagnostic-model="cycle">Найти неисправность</a>
+      </div>
+      <ol class="cycle-grid">
+        <li><h3>Сжатие</h3><p>Компрессор всасывает пар хладагента и повышает его давление и температуру.</p></li>
+        <li><h3>Конденсация</h3><p>В конденсаторе хладагент отдаёт тепло воздуху комнаты и переходит в жидкое состояние.</p></li>
+        <li><h3>Расширение</h3><p>Клапан или капиллярная трубка ограничивает поток. Давление падает, и часть жидкости превращается в пар.</p></li>
+        <li><h3>Испарение</h3><p>В испарителе хладагент поглощает тепло и кипит. Пар возвращается в компрессор.</p></li>
+      </ol>
+      <p class="section-note" id="cycle-defrost" tabindex="-1">В No Frost вентилятор прогоняет воздух через холодный испаритель. Во время оттайки нагреватель растапливает иней на испарителе. <a href="https://www.danfoss.com/en-us/service-and-support/case-stories/dcs/walk-in-coolers-an-introduction/">О компонентах контура у Danfoss</a></p>
+      <section class="hkm-card hkm-exercise" id="cycle-glossary" aria-labelledby="cycle-glossary-title" tabindex="-1">
+        <h3 id="cycle-glossary-title">Термины холодильного контура</h3>
+        <div class="symptoms hkm-glossary">
+          <details>
+            <summary>Хладагент</summary>
+            <p>Рабочее вещество внутри трубок. В испарителе оно забирает тепло у воздуха и превращается в пар. В конденсаторе оно отдаёт тепло и снова становится жидкостью.</p>
+          </details>
+          <details id="cycle-pressure" tabindex="-1">
+            <summary>Давление и температура кипения</summary>
+            <p>Давление показывает, с какой силой вещество действует на единицу площади. При снижении давления температура кипения хладагента падает. Например, в горах вода кипит при более низкой температуре, чем на уровне моря. В испарителе низкое давление позволяет хладагенту кипеть даже в холодной морозилке и забирать тепло из воздуха.</p>
+          </details>
+          <details>
+            <summary>Температура насыщения</summary>
+            <p>При заданном давлении у чистого хладагента есть температура, при которой жидкость и пар могут существовать вместе. Это температура насыщения. При подводе тепла жидкость кипит, при отводе тепла пар конденсируется. На разных сторонах контура давление различается, поэтому различаются и температуры насыщения.</p>
+          </details>
+        </div>
+        <p class="section-note reference"><a href="https://assets.danfoss.com/documents/latest/49699/AX000086437108en-000202.pdf#page=13">Давление и кипение в холодильном цикле · Danfoss, PDF</a></p>
+      </section>
+      <a class="button subtle" href="#cycle-exercise">Задание по контуру охлаждения</a>
+    </section>
+
+    <section class="band" id="compare" aria-labelledby="compare-title" tabindex="-1">
+      <div class="wrap section-content">
+        <div class="section-intro">
+          <h2 id="compare-title">Холодильник и кондиционер</h2>
+          <p>Оба переносят тепло с помощью хладагента. Найди, где каждый из них забирает тепло и куда его отдаёт.</p>
+        </div>
+        <a class="button subtle" href="#compare-exercise">Задание по сравнению систем</a>
+        <div class="hkm-card hkm-exercise">
+          <h3>Проследи два потока</h3>
+          <div class="hkm-actions" id="compare-flow-controls" role="group" aria-label="Выбор потока">
+            <button type="button" class="button subtle" data-flow="air" aria-pressed="true">Воздух</button>
+            <button type="button" class="button subtle" data-flow="refrigerant" aria-pressed="false">Хладагент</button>
+          </div>
+          <div class="hkm-paths" id="compare-flow" aria-live="polite">
+            <p><strong>В холодильнике</strong><span id="compare-flow-fridge"></span></p>
+            <p><strong>В кондиционере</strong><span id="compare-flow-ac"></span></p>
+          </div>
+        </div>
+        <p class="section-note reference"><a href="https://assets.danfoss.com/documents/latest/49699/AX000086437108en-000202.pdf">Основы холодильного цикла · Danfoss</a></p>
+      </div>
+    </section>
+
+    <section class="wrap section-content" id="safety" aria-labelledby="safety-title" tabindex="-1">
+      <div class="section-intro">
+        <h2 id="safety-title">Безопасность</h2>
+        <p>Руководство к конкретной модели определяет, какие работы доступны пользователю.</p>
+      </div>
+      <ul class="safety-grid">
+        <li><strong>Отключи питание</strong><p>Перед очисткой или обслуживанием следуй инструкции и отключи вилку от сети.</p></li>
+        <li><strong>Береги трубки контура</strong><p>Некоторые холодильники используют горючий хладагент. Для удаления льда используй только способы из инструкции производителя.</p></li>
+        <li><strong>Передай ремонт специалисту</strong><p>Вскрытие герметичного контура и обслуживание внутренних электрических компонентов требуют подготовки и оборудования.</p></li>
+      </ul>
+      <p class="section-note reference"><a href="https://www.whirlpool.com/content/dam/global/documents/202409/technical-manual-w11105483-revb.pdf#page=6">Меры безопасности при обслуживании · Whirlpool, PDF</a></p>
+    </section>
+
+    <section class="band" id="game" aria-labelledby="game-title" tabindex="-1">
+      <div class="wrap section-content game-content" id="game-workshop-home">
+        <div class="section-intro">
+          <h2 id="game-title">Мини-игра «Собери холодильник»</h2>
+          <p>Найди десять узлов в четырёх мастерских и собери холодильник. При каждой новой попытке он будет в другом кабинете.</p>
+        </div>
+        <div class="workshop" id="game-workshop">
+          <div class="game-view-bar">
+            <button class="button subtle game-zoom" id="game-zoom" type="button" aria-controls="game-map" aria-pressed="false" hidden>Приблизить</button>
+            <button class="button subtle" id="game-fullscreen-toggle" type="button" aria-pressed="false">На весь экран</button>
+          </div>
+          <div class="game-intro" id="game-intro">
+            <div>
+              <h3>Поиск в мастерских</h3>
+              <p>В тренировке можно спокойно изучить детали. В игре на время камеры и учителя усложняют поиск, а директор может завершить попытку.</p>
+            </div>
+            <div class="game-intro__controls">
+              <fieldset class="game-mode-options" id="game-modes">
+                <legend>Режим</legend>
+                <label><input type="radio" name="game-mode" value="practice" checked> Тренировка</label>
+                <label><input type="radio" name="game-mode" value="timed"> Игра на время</label>
+              </fieldset>
+              <div class="game-actions">
+                <button class="button primary" id="game-start" type="button">Начать игру</button>
+                <button class="button subtle" id="game-tutorial-open" type="button">Как играть</button>
+              </div>
+            </div>
+          </div>
+          <div class="game-hud" id="game-hud" hidden>
+            <span id="game-progress"></span>
+            <span class="game-time" id="game-timing">Время <span id="game-clock">00:00,0</span></span>
+            <span id="game-practice-label" hidden>Тренировка</span>
+            <button class="button subtle" id="game-pause" type="button">Пауза</button>
+          </div>
+          <div class="game-paused" id="game-paused" hidden>
+            <p role="status">Игра на паузе</p>
+            <button class="button primary" id="game-resume" type="button">Продолжить</button>
+          </div>
+          <div class="game-search" id="game-search" hidden>
+            <div>
+              <h3 id="game-room-title">Сборочная мастерская</h3>
+              <p class="game-room-status" id="game-room-status"></p>
+              <p class="game-help" id="game-walk-help">На телефоне удерживай стрелки под картой или веди пальцем по карте. На компьютере используй стрелки или WASD. Для перехода иди за стрелку на краю карты.</p>
+              <ol class="game-room-overview" id="game-room-overview" aria-label="Мастерские и положение персонажей"></ol>
+              <div class="game-teacher-signals">
+                <p class="game-teacher-status" id="game-teacher-status" role="status" data-mood="patrol"></p>
+                <p class="game-teacher-status game-teacher-status--second" id="game-teacher-second-status" role="status" data-mood="patrol"></p>
+              </div>
+              <div class="game-director-panel">
+                <p id="game-director-status" role="status"></p>
+              </div>
+              <div class="game-camera-warning">
+                <p class="game-camera-status" id="game-camera-status" role="status"></p>
+                <progress id="game-camera-progress" aria-label="Время до сигнала камеры" max="600" value="0" hidden></progress>
+              </div>
+              <div class="game-map" id="game-map" role="group" tabindex="0" aria-label="Карта мастерской" aria-describedby="game-walk-help">
+                <div class="game-world" aria-hidden="true">
+                  <div class="game-tiles" id="game-tiles"></div>
+                  <div class="game-actor game-player"></div>
+                  <div class="game-actor game-teacher" id="game-teacher"><span class="game-actor-arrow" id="game-teacher-arrow"></span></div>
+                  <div class="game-actor game-teacher game-teacher--second" id="game-teacher-second"><span class="game-actor-arrow" id="game-teacher-second-arrow"></span></div>
+                  <div class="game-actor game-director" id="game-director"></div>
+                </div>
+              </div>
+              <div class="game-map-bar">
+                <div class="game-legend" aria-hidden="true">
+                  <span><i class="game-key game-key--start"></i> Старт</span>
+                  <span><i class="game-key game-item-icon" data-part="compressor"></i> Деталь</span>
+                  <span><i class="game-key game-item-icon" data-part="fridge"></i> Холодильник</span>
+                  <span class="game-threat-key"><i class="game-key game-key--teacher"></i> Учитель 1</span>
+                  <span class="game-threat-key"><i class="game-key game-key--teacher-second"></i> Учитель 2</span>
+                  <span class="game-threat-key"><i class="game-key game-key--director"></i> Директор</span>
+                  <span><i class="game-key game-key--passage"></i> Переход</span>
+                  <span class="game-threat-key"><i class="game-key game-key--camera"></i> Зона обзора</span>
+                  <span class="game-threat-key"><i class="game-key game-key--director-vision"></i> Обзор директора</span>
+                  <span><i class="game-key game-key--office"></i> Кабинет учителей</span>
+                  <span><i class="game-key game-key--director-office"></i> Кабинет директора</span>
+                </div>
+                <div class="game-pad" id="game-pad" role="group" aria-label="Управление движением">
+                  <button type="button" data-direction="up" aria-label="Вверх">↑</button>
+                  <button type="button" data-direction="left" aria-label="Влево">←</button>
+                  <button type="button" data-direction="down" aria-label="Вниз">↓</button>
+                  <button type="button" data-direction="right" aria-label="Вправо">→</button>
+                </div>
+              </div>
+            </div>
+            <aside class="game-inventory" aria-labelledby="game-inventory-title">
+              <h4 id="game-inventory-title">Твои детали</h4>
+              <p class="game-help" id="game-search-status" role="status">Подойди к изображению детали, чтобы забрать её.</p>
+              <p class="game-help game-part-tip" id="game-part-tip" role="status" hidden></p>
+              <ul id="game-found"></ul>
+              <div id="game-office-info">
+                <p class="game-office-status" id="game-office-status" role="status">Кабинет заперт.</p>
+                <p class="game-office-countdown" id="game-office-countdown" hidden></p>
+                <p class="game-help">Общий кабинет находится справа вверху на первой карте. Войти можно, когда один из учителей спит или оставил ключи.</p>
+              </div>
+            </aside>
+          </div>
+          <section class="game-assembly" id="game-assembly" aria-labelledby="game-assembly-title" hidden>
+            <h3 id="game-assembly-title" tabindex="-1">Сборка холодильника</h3>
+            <p class="game-help">Выбери деталь из списка, затем нажми на её место в схеме.</p>
+            <div id="game-model-home">
+              <div class="game-model" id="game-model" aria-label="Холодильник в процессе сборки" hidden>
+                <span class="game-model__fallback game-item-icon" data-part="fridge" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="game-assembly-layout">
+              <aside class="game-inventory" aria-labelledby="game-parts-title">
+                <h4 id="game-parts-title">Детали для установки</h4>
+                <p class="game-help" id="game-assembly-status" role="status">Выбери первую деталь.</p>
+                <div class="game-part-options" id="game-parts"></div>
+              </aside>
+              <div class="game-blueprint" id="game-blueprint" role="group" aria-label="Схема холодильника"></div>
+            </div>
+          </section>
+          <section class="game-results" id="game-results" aria-labelledby="game-results-title" hidden>
+            <h3 id="game-results-title" tabindex="-1">Холодильник собран!</h3>
+            <p class="game-help" id="game-result-summary"></p>
+            <div id="game-result-model"></div>
+            <table class="game-results-table" id="game-result-times">
+              <caption id="game-result-room"></caption>
+              <thead><tr><th scope="col">Этап</th><th scope="col">Время</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Поиск деталей и путь до холодильника</th><td id="game-search-time"></td></tr>
+                <tr><th scope="row">Сборка холодильника</th><td id="game-assembly-time"></td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Вся попытка</th><td id="game-total-time"></td></tr></tfoot>
+            </table>
+            <details class="game-records" id="game-record-panel">
+              <summary>Личные рекорды по кабинетам</summary>
+              <dl id="game-records"></dl>
+            </details>
+            <div class="game-actions">
+              <button class="button primary" id="game-retry" type="button">Играть ещё раз</button>
+              <button class="button subtle" id="game-result-mode" type="button">Выбрать режим</button>
+            </div>
+          </section>
+          <section class="game-loss" id="game-loss" aria-labelledby="game-loss-title" hidden>
+            <h3 id="game-loss-title" tabindex="-1">Директор вызвал родителей</h3>
+            <p class="game-help">Директор поймал тебя в своём кабинете. Попытка закончена.</p>
+            <div class="game-actions">
+              <button class="button primary" id="game-loss-retry" type="button">Попробовать снова</button>
+              <button class="button subtle" id="game-loss-mode" type="button">Выбрать режим</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="community" aria-labelledby="community-title" tabindex="-1">
+      <div class="wrap section-content community">
+        <div class="section-intro">
+          <h2 id="community-title">Комментарии</h2>
+          <p>Задай вопрос по уроку или поделись результатом практики.</p>
+        </div>
+        <div class="hkm-card community-account" id="community-account" hidden>
+          <div id="community-guest" hidden>
+            <h3>Регистрация и вход</h3>
+            <p>Войди в аккаунт cold, чтобы оставить комментарий.</p>
+            <a class="button primary" href="/account" target="_top">Регистрация и вход</a>
+          </div>
+          <form id="community-profile" hidden>
+            <h3>Создай профиль cold</h3>
+            <label class="community-field" for="community-name">Имя под комментариями
+              <input id="community-name" name="name" autocomplete="nickname" minlength="2" maxlength="40" required>
+            </label>
+            <div class="hkm-actions">
+              <button class="button primary" type="submit">Сохранить профиль</button>
+              <button class="button subtle" type="button" data-account-logout>Сменить аккаунт</button>
+            </div>
+          </form>
+          <div class="community-signed" id="community-signed" hidden>
+            <p>Твой профиль <strong id="community-display-name"></strong></p>
+            <button class="button subtle" type="button" data-account-logout>Выйти</button>
+          </div>
+        </div>
+        <p class="section-note" id="community-unavailable" hidden>Регистрация и комментарии доступны на хостинге. <a href="https://cold-amk-education.piledartichoke.chatgpt.site/#community">Открыть онлайн-версию</a></p>
+        <p class="hkm-feedback" id="community-status" role="status"></p>
+        <section class="hkm-card" id="community-moderation" hidden aria-labelledby="community-moderation-title">
+          <h3 id="community-moderation-title">Модерация владельца</h3>
+          <p>Жалобы помогают проверить комментарии. Скрытый комментарий исчезает из общего списка; его можно восстановить.</p>
+          <button class="button subtle" id="community-refresh-reports" type="button">Обновить жалобы</button>
+          <ul id="community-reports"></ul>
+        </section>
+        <form class="hkm-card community-form" id="community-form" hidden>
+          <label class="community-field" for="community-message">Твой комментарий
+            <textarea id="community-message" name="message" rows="4" maxlength="1000" required></textarea>
+          </label>
+          <button class="button primary" type="submit">Опубликовать комментарий</button>
+        </form>
+        <div class="community-discussion" id="community-discussion" hidden>
+          <h3>Последние комментарии</h3>
+          <p id="community-empty">Пока комментариев нет.</p>
+          <ol id="community-comments" class="community-comments"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span data-telegram-slot hidden></span>
+    <a class="cold-brand" href="#top" aria-label="cold, к началу страницы"><span class="cold-brand__mark" aria-hidden="true">❄</span><span class="cold-brand__name">cold</span></a>
+    <p>Учебная модель No Frost упрощена. Расположение узлов зависит от модели. Тест предназначен для самопроверки.</p>
+    <p class="author-watermark" aria-label="Автор сайта: shyngys"><span aria-hidden="true">© </span>shyngys</p>
+  </footer>
+
+  <dialog class="game-fullscreen" id="game-fullscreen-dialog" aria-labelledby="game-title"></dialog>
+  <dialog class="game-tutorial" id="game-tutorial" aria-labelledby="game-tutorial-title">
+    <form method="dialog" class="game-tutorial__header">
+      <h2 id="game-tutorial-title">Как играть</h2>
+      <button class="button subtle" type="submit">Закрыть</button>
+    </form>
+    <p class="game-tutorial__position" id="game-tutorial-position" aria-live="polite"></p>
+    <section data-tutorial-step>
+      <h3 tabindex="-1">Пройди по мастерским</h3>
+      <div class="game-tutorial__illustration" aria-hidden="true">↑ ↓ ← → <span class="game-item-icon" data-part="compressor"></span></div>
+      <p>Ходи стрелками или WASD. На телефоне нажимай экранные стрелки или веди пальцем по карте. Для перехода иди в направлении стрелки на краю карты. Чтобы взять деталь, подойди к её изображению.</p>
+    </section>
+    <section data-tutorial-step hidden>
+      <h3 tabindex="-1">Следи за красными зонами</h3>
+      <div class="game-tutorial__illustration" aria-hidden="true"><span class="game-key game-key--camera"></span><span class="game-key game-key--director-vision"></span><span class="game-key game-key--office"></span></div>
+      <p>Покинь поле камеры до сигнала. Красная штриховка показывает обзор директора. Если учитель забрал деталь, дождись, пока он уснёт или оставит ключи, и забери её со стола в его кабинете.</p>
+    </section>
+    <section data-tutorial-step hidden>
+      <h3 tabindex="-1">Собери холодильник</h3>
+      <div class="game-tutorial__illustration" aria-hidden="true"><span class="game-item-icon" data-part="compressor"></span>→ <span class="game-item-icon" data-part="fridge"></span></div>
+      <p>Собери все десять деталей и подойди к холодильнику. Выбери деталь из списка и укажи её место на схеме. В игре на время в конце появится таблица с результатом.</p>
+    </section>
+    <div class="game-actions game-tutorial__controls">
+      <button class="button subtle" id="game-tutorial-back" type="button">Назад</button>
+      <button class="button primary" id="game-tutorial-next" type="button">Дальше</button>
+    </div>
+  </dialog>
+
+  <template id="part-info-template">
+    <div class="part-info">
+      <div class="part-info__toolbar">
+        <label>Компонент <select></select></label>
+        <button type="button" class="button subtle" data-part-info-open>Открыть деталь в 3D</button>
+      </div>
+      <dl class="part-info__facts" aria-live="polite">
+        <div><dt>За что отвечает</dt><dd data-part-info-role></dd></div>
+        <div><dt>Как работает</dt><dd data-part-info-description></dd></div>
+        <div><dt>Где находится</dt><dd data-part-info-location></dd></div>
+      </dl>
+    </div>
+  </template>
+  <dialog class="part-dialog" id="part-dialog" aria-labelledby="part-title">
+    <div class="part-dialog__layout">
+      <div class="part-dialog__bar">
+        <span>Компонент 3D-модели</span>
+        <button class="button subtle" id="part-close" type="button" autofocus>Закрыть <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="part-dialog__display">
+      <div class="part-dialog__scene" id="part-scene">
+        <span class="game-item-icon part-dialog__preview" id="part-image" aria-hidden="true" hidden></span>
+        <p class="scene-message" id="part-message" role="status" hidden></p>
+      </div>
+      </div>
+      <div class="part-dialog__text">
+        <p class="eyebrow" id="part-category"></p>
+        <h2 id="part-title"></h2>
+        <dl class="part-info__facts">
+          <div><dt>За что отвечает</dt><dd id="part-role"></dd></div>
+          <div><dt>Как работает</dt><dd id="part-description"></dd></div>
+          <div><dt>Где находится</dt><dd id="part-location"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
+
