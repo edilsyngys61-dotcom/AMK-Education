@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /api/
+Sitemap: https://cold-amk-education.piledartichoke.chatgpt.site/sitemap.xml
+
